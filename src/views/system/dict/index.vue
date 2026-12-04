@@ -9,7 +9,7 @@
               placeholder="搜索字典"
               clearable
               @input="handleSearchInput"
-              @clear="handleSearch"
+              @clear="handleQuery"
             >
               <template #prefix>
                 <el-icon><Search /></el-icon>
@@ -71,8 +71,8 @@
             />
           </el-scrollbar>
 
-          <div class="flex items-center justify-between gap-2 pt-2">
-            <span class="text-12px text-[var(--el-text-color-secondary)]">共 {{ total }} 个</span>
+          <div class="dict-page__footer">
+            <span class="dict-page__footer-total">共 {{ total }} 个</span>
             <el-pagination
               v-model:current-page="params.pageNum"
               :page-size="params.pageSize"
@@ -80,7 +80,7 @@
               layout="prev, pager, next"
               size="small"
               background
-              @current-change="handlePageChange"
+              @current-change="fetchData()"
             />
           </div>
         </div>
@@ -113,10 +113,10 @@
     <el-dialog
       v-model="dialogState.visible"
       :title="dialogState.title"
-      width="500px"
+      width="480px"
       @close="closeDialog"
     >
-      <el-form ref="dictFormRef" :model="formData" :rules="rules" label-width="88px">
+      <el-form ref="dictFormRef" :model="formData" :rules="rules" label-width="100px">
         <el-form-item label="字典名称" prop="name">
           <el-input v-model="formData.name" placeholder="请输入字典名称" />
         </el-form-item>
@@ -193,20 +193,17 @@ async function fetchTypes(preferDictCode?: string): Promise<void> {
 /**
  * 按关键字查询字典类型
  */
-function handleSearch(): void {
+function handleQuery(): void {
   params.pageNum = 1;
   fetchTypes();
 }
 
 // 输入即筛
-const handleSearchInput = useDebounceFn(handleSearch, 300);
+const handleSearchInput = useDebounceFn(handleQuery, 300);
 
 /**
  * 左侧列表翻页
  */
-function handlePageChange(): void {
-  fetchTypes();
-}
 
 /**
  * 选中字典类型，右侧字典项面板随之切换
@@ -348,5 +345,18 @@ onMounted(() => {
 <style lang="scss" scoped>
 .dict-page {
   --page-aside-width: 320px;
+
+  &__footer {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 8px;
+  }
+
+  &__footer-total {
+    font-size: 12px;
+    color: var(--el-text-color-secondary);
+  }
 }
 </style>

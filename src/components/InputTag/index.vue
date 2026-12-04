@@ -1,6 +1,6 @@
 <template>
   <el-scrollbar>
-    <div class="flex-y-center gap-2">
+    <div class="input-tag">
       <el-tag
         v-for="tag in tags"
         :key="tag"
@@ -85,3 +85,11 @@ const handleInputConfirm = () => {
   inputValue.value = "";
 };
 </script>
+
+<style lang="scss" scoped>
+.input-tag {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+</style>

@@ -75,7 +75,7 @@
             default-expand-all
             highlight-current
             :current-node-key="currentFileKey"
-            @node-click="(data: any) => emit('file-click', data)"
+            @node-click="handleFileClick"
           >
             <template #default="{ data }">
               <div class="tree-node" :class="{ 'is-active': data.key === currentFileKey }">
@@ -123,7 +123,7 @@
         <el-scrollbar class="panel-body">
           <div v-if="!code" class="empty-code">
             <el-icon class="empty-icon"><DocumentCopy /></el-icon>
-            <div class="empty-text">点击左侧文件预览代码</div>
+            <div class="text-[14px]">点击左侧文件预览代码</div>
           </div>
           <Codemirror
             v-else
@@ -225,6 +225,13 @@ const fileCount = computed(() => {
 /**
  * 下载生成的代码
  */
+/**
+ * 点击文件树节点
+ */
+function handleFileClick(data: TreeNode): void {
+  emit("file-click", data);
+}
+
 function handleDownload() {
   const pageType = props.genConfigFormData.pageType || "crud";
   GeneratorAPI.download(props.tableName, pageType as "classic" | "crud", "ts");
@@ -277,7 +284,7 @@ onBeforeUnmount(() => {
 });
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .preview-step {
   display: flex;
   flex-direction: column;

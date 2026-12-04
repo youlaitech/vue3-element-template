@@ -165,7 +165,7 @@ const onError = (error: unknown) => {
 };
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 :deep(.el-upload--picture-card) {
   position: relative;
   width: v-bind("props.style.width ?? '150px'");

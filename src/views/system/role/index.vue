@@ -10,18 +10,13 @@
               placeholder="搜索角色"
               clearable
               @input="handleSearchInput"
-              @clear="handleSearch"
+              @clear="handleQuery"
             >
               <template #prefix>
                 <el-icon><Search /></el-icon>
               </template>
             </el-input>
-            <el-button
-              v-hasPerm="'sys:role:create'"
-              type="primary"
-              plain
-              @click="handleCreateClick()"
-            >
+            <el-button v-hasPerm="['sys:role:create']" type="primary" plain @click="handleCreate()">
               <el-icon><Plus /></el-icon>
               新增
             </el-button>
@@ -56,17 +51,17 @@
               <div v-if="row.code !== ROLE_ROOT" class="aside-actions">
                 <el-tooltip content="编辑" placement="top">
                   <el-button
-                    v-hasPerm="'sys:role:update'"
+                    v-hasPerm="['sys:role:update']"
                     link
                     class="is-edit"
-                    @click.stop="handleEditClick(row.id)"
+                    @click.stop="handleEdit(row.id)"
                   >
                     <el-icon><Edit /></el-icon>
                   </el-button>
                 </el-tooltip>
                 <el-tooltip content="删除" placement="top">
                   <el-button
-                    v-hasPerm="'sys:role:delete'"
+                    v-hasPerm="['sys:role:delete']"
                     link
                     class="is-delete"
                     @click.stop="handleDelete(row.id)"
@@ -84,8 +79,8 @@
             />
           </el-scrollbar>
 
-          <div class="flex items-center justify-between gap-2 pt-2">
-            <span class="text-12px text-[var(--el-text-color-secondary)]">共 {{ total }} 个</span>
+          <div class="role-page__footer">
+            <span class="role-page__footer-total">共 {{ total }} 个</span>
             <el-pagination
               v-model:current-page="params.pageNum"
               :page-size="params.pageSize"
@@ -93,7 +88,7 @@
               layout="prev, pager, next"
               size="small"
               background
-              @current-change="handlePageChange"
+              @current-change="fetchData()"
             />
           </div>
         </div>
@@ -155,7 +150,7 @@
             </el-tooltip>
 
             <el-button
-              v-hasPerm="'sys:role:assign'"
+              v-hasPerm="['sys:role:assign']"
               type="primary"
               :loading="saving"
               :disabled="isRootRole"
@@ -204,7 +199,7 @@
 
             <el-table-column label="权限项" min-width="360">
               <template #default="{ row }">
-                <div class="flex flex-wrap gap-x-4 gap-y-1">
+                <div class="role-perm__buttons">
                   <el-checkbox
                     v-for="btn in row.buttons"
                     :key="btn.id"
@@ -241,7 +236,7 @@
         </el-form-item>
 
         <el-form-item label="数据权限" prop="dataScope">
-          <el-select v-model="formData.dataScope" placeholder="请选择数据权限" style="width: 100%">
+          <el-select v-model="formData.dataScope" placeholder="请选择数据权限">
             <el-option
               v-for="item in dataScopeOptions"
               :key="item.value"
@@ -263,7 +258,6 @@
             :render-after-expand="false"
             check-strictly
             placeholder="请选择部门"
-            style="width: 100%"
           />
         </el-form-item>
 
@@ -277,9 +271,9 @@
         <el-form-item label="排序" prop="sort">
           <el-input-number
             v-model="formData.sort"
+            class="w-field-sm"
             controls-position="right"
             :min="0"
-            style="width: 100px"
           />
         </el-form-item>
       </el-form>
@@ -613,20 +607,17 @@ async function fetchRoles(preferRoleId?: string): Promise<void> {
 /**
  * 按关键字查询角色
  */
-function handleSearch(): void {
+function handleQuery(): void {
   params.pageNum = 1;
   fetchRoles();
 }
 
 // 输入即筛，避免用户以为搜索框没生效
-const handleSearchInput = useDebounceFn(handleSearch, 300);
+const handleSearchInput = useDebounceFn(handleQuery, 300);
 
 /**
  * 角色列表翻页
  */
-function handlePageChange(): void {
-  fetchRoles();
-}
 
 /**
  * 选中角色，右侧权限表格随之切换
@@ -783,7 +774,7 @@ function resetForm(): void {
  * 打开新增角色弹窗
  * 部门下拉首次打开时请求，之后复用缓存
  */
-async function handleCreateClick(): Promise<void> {
+async function handleCreate(): Promise<void> {
   dialogState.title = "新增角色";
   await ensureDeptOptions();
   openDialog();
@@ -794,7 +785,7 @@ async function handleCreateClick(): Promise<void> {
  *
  * @param roleId 角色 ID
  */
-async function handleEditClick(roleId?: string): Promise<void> {
+async function handleEdit(roleId?: string): Promise<void> {
   if (!roleId) return;
   dialogState.title = "修改角色";
   await ensureDeptOptions();
@@ -874,9 +865,28 @@ onMounted(() => {
 <style lang="scss" scoped>
 .role-page {
   --page-aside-width: 280px;
+
+  &__footer {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 8px;
+  }
+
+  &__footer-total {
+    font-size: 12px;
+    color: var(--el-text-color-secondary);
+  }
 }
 
 .role-perm {
+  &__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+
   &__header {
     display: flex;
     flex-wrap: wrap;

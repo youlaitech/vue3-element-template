@@ -189,7 +189,7 @@ const handlePreviewClose = () => {
 };
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .image-action {
   padding: 0;
   margin: 0 8px;

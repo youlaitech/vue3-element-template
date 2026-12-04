@@ -359,7 +359,7 @@ const popoverContentRef = ref();
 }); */
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .reference :deep(.el-input__wrapper),
 .reference :deep(.el-input__inner) {
   cursor: pointer;

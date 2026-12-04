@@ -1,5 +1,5 @@
 <template>
-  <el-dialog v-model="visible" width="720px" align-center>
+  <el-dialog v-model="visible" width="760px" align-center>
     <template #header>
       <div v-if="detail" class="notice-dialog__head">
         <DictTag :model-value="detail.type" code="notice_type" size="small" />

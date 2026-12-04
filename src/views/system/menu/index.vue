@@ -116,7 +116,7 @@
           </el-table-column>
           <el-table-column label="页面路径" align="left" min-width="180">
             <template #default="scope">
-              <span class="menu-cell-ellipsis" :title="getMenuComponentPath(scope.row)">
+              <span class="block" :title="getMenuComponentPath(scope.row)">
                 {{ getMenuComponentPath(scope.row) }}
               </span>
             </template>
@@ -178,7 +178,7 @@
     <el-drawer
       v-model="dialogState.visible"
       :title="dialogState.title"
-      :size="drawerSize"
+      size="min(90vw, 600px)"
       @close="resetForm"
     >
       <el-form
@@ -186,7 +186,7 @@
         class="menu-form"
         :model="formData"
         :rules="rules"
-        label-width="96px"
+        label-width="100px"
       >
         <el-form-item label="菜单类型" prop="type">
           <div class="menu-type-control">
@@ -274,7 +274,7 @@
             />
             <div v-if="fullRoutePath" class="menu-form__tip">
               访问地址
-              <span class="menu-form__path">{{ fullRoutePath }}</span>
+              <span class="text-primary">{{ fullRoutePath }}</span>
             </div>
           </div>
         </el-form-item>
@@ -312,17 +312,12 @@
                 placeholder="system/user/index"
                 @blur="handleComponentBlur"
               />
-              <el-button
-                class="menu-form__switch"
-                link
-                type="primary"
-                @click="toggleComponentManual"
-              >
+              <el-button class="flex-none" link type="primary" @click="toggleComponentManual">
                 {{ componentManual ? "列表选择" : "手动输入" }}
               </el-button>
             </div>
             <div v-if="formData.component" class="menu-form__tip">
-              <span class="menu-form__path">{{ componentFilePath }}</span>
+              <span class="text-primary">{{ componentFilePath }}</span>
             </div>
           </div>
         </el-form-item>
@@ -355,7 +350,7 @@
         <el-form-item label="排序" prop="sort">
           <el-input-number
             v-model="formData.sort"
-            style="width: 120px"
+            class="w-field-sm"
             controls-position="right"
             :min="0"
           />
@@ -493,10 +488,8 @@ import {
   normalizeViewPath,
   pageComponentTree,
 } from "@/router/views";
-import { useAppStore } from "@/stores/app";
 import { usePermissionStore } from "@/stores/permission";
 import { CommonStatus, MenuTypeEnum } from "@/enums";
-import { DeviceEnum } from "@/enums/settings";
 import { isValidURL, joinRoutePath } from "@/utils";
 
 defineOptions({
@@ -524,8 +517,6 @@ const MENU_TYPE_OPTIONS: MenuTypeOption[] = [
   { value: MenuTypeEnum.EXTERNAL, label: "外链", icon: Link },
   { value: MenuTypeEnum.BUTTON, label: "按钮权限", icon: Key },
 ];
-
-const appStore = useAppStore();
 
 const tableWrapperRef = ref<HTMLElement | null>(null);
 const { toggle: toggleFullscreen } = useFullscreen(tableWrapperRef);
@@ -579,9 +570,6 @@ const formData = reactive<MenuForm>({ ...initialFormData });
 const menuOptions = computed<OptionItem[]>(() => [
   { value: "0", label: "顶级菜单", children: toMenuOptions(parentMenuTree.value) },
 ]);
-
-// 抽屉宽度（响应式）
-const drawerSize = computed(() => (appStore.device === DeviceEnum.DESKTOP ? "600px" : "90%"));
 
 const isEditing = computed(() => Boolean(formData.id));
 
@@ -1329,7 +1317,7 @@ onMounted(() => {
 });
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 /* 访问地址列：单行省略；外链可点击打开，值可一键复制 */
 .menu-address-cell {
   display: flex;

@@ -54,13 +54,13 @@
         <el-divider class="notice__divider" />
         <div class="notice__footer">
           <el-link type="primary" underline="never" @click="goMore">
-            <span class="text-xs">查看更多</span>
-            <el-icon class="text-xs">
+            <span class="notice__link">查看更多</span>
+            <el-icon class="notice__link">
               <ArrowRight />
             </el-icon>
           </el-link>
           <el-link v-if="unreadTotal > 0" type="primary" underline="never" @click="readAll">
-            <span class="text-xs">全部已读</span>
+            <span class="notice__link">全部已读</span>
           </el-link>
         </div>
       </div>
@@ -96,6 +96,10 @@ function handleVisibleChange(visible: boolean) {
 </script>
 
 <style lang="scss" scoped>
+.notice__link {
+  font-size: 12px;
+}
+
 .notice {
   &__dropdown {
     display: flex;
@@ -185,7 +189,7 @@ function handleVisibleChange(visible: boolean) {
       font-weight: 500;
       color: var(--el-color-primary);
       background: var(--el-bg-color-overlay);
-      box-shadow: 0 1px 2px rgb(15 23 42 / 5%);
+      box-shadow: 0 1px 2px rgb(var(--shadow-rgb) / 5%);
     }
   }
 

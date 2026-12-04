@@ -120,7 +120,10 @@ function getBadge(meta: RouteMeta | undefined): string {
 </script>
 
 <style lang="scss" scoped>
-/* 菜单角标：小巧不抢视觉重心，随侧边栏折叠自动隐藏（折叠态文本 span 均被 el-menu 隐藏） */
+.menu-title {
+  margin-left: 8px;
+}
+
 .menu-badge {
   height: 16px;
   padding: 0 6px;

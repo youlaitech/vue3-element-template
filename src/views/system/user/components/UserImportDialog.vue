@@ -10,7 +10,7 @@
       <el-scrollbar max-height="60vh">
         <el-form
           ref="importFormRef"
-          style="padding-right: var(--el-dialog-padding-primary)"
+          class="user-import__form"
           :model="importFormData"
           :rules="importFormRules"
         >
@@ -25,7 +25,7 @@
               :auto-upload="false"
               :on-exceed="handleFileExceed"
             >
-              <el-icon class="el-icon--upload"><upload-filled /></el-icon>
+              <el-icon class="el-icon--upload"><UploadFilled /></el-icon>
               <div class="el-upload__text">
                 将文件拖到此处，或
                 <em>点击上传</em>
@@ -48,7 +48,7 @@
         </el-form>
       </el-scrollbar>
       <template #footer>
-        <div style="padding-right: var(--el-dialog-padding-primary)">
+        <div class="user-import__footer">
           <el-button v-if="resultData.length > 0" type="primary" @click="showResult">
             错误信息
           </el-button>
@@ -70,13 +70,9 @@
         type="warning"
         :closable="false"
       />
-      <el-table :data="resultData as any" style="width: 100%; max-height: 400px">
-        <el-table-column prop="index" align="center" width="100" type="index" label="序号" />
-        <el-table-column prop="message" label="错误信息" width="400">
-          <template #default="scope">
-            {{ scope.row }}
-          </template>
-        </el-table-column>
+      <el-table :data="resultRows" max-height="400">
+        <el-table-column align="center" width="100" type="index" label="序号" />
+        <el-table-column prop="message" label="错误信息" width="400" />
       </el-table>
       <template #footer>
         <div class="dialog-footer">
@@ -110,6 +106,7 @@ const visible = defineModel("modelValue", {
 // 结果弹窗状态
 const resultVisible = ref(false);
 const resultData = ref<string[]>([]);
+const resultRows = computed(() => resultData.value.map((message) => ({ message })));
 const invalidCount = ref(0);
 const validCount = ref(0);
 
@@ -199,3 +196,13 @@ function closeDialog(): void {
   visible.value = false;
 }
 </script>
+
+<style lang="scss" scoped>
+.user-import__form {
+  padding-right: var(--el-dialog-padding-primary);
+}
+
+.user-import__footer {
+  padding-right: var(--el-dialog-padding-primary);
+}
+</style>

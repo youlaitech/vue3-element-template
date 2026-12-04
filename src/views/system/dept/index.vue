@@ -1,6 +1,6 @@
 <template>
   <div class="page-container">
-    <el-card ref="tableWrapperRef" class="page-content" shadow="never">
+    <el-card ref="pageContentRef" class="page-content" shadow="never">
       <div class="page-filter">
         <el-form ref="queryFormRef" :model="queryParams" :inline="true">
           <el-form-item label="关键字" prop="keywords">
@@ -13,12 +13,7 @@
           </el-form-item>
 
           <el-form-item label="部门状态" prop="status">
-            <el-select
-              v-model="queryParams.status"
-              placeholder="全部"
-              clearable
-              style="width: 100px"
-            >
+            <el-select v-model="queryParams.status" class="w-field-sm" placeholder="全部" clearable>
               <el-option :value="CommonStatus.ENABLED" label="正常" />
               <el-option :value="CommonStatus.DISABLED" label="禁用" />
             </el-select>
@@ -132,7 +127,7 @@
       width="600px"
       @closed="closeDialog"
     >
-      <el-form ref="deptFormRef" :model="formData" :rules="rules" label-width="88px">
+      <el-form ref="deptFormRef" :model="formData" :rules="rules" label-width="100px">
         <el-form-item label="上级部门" prop="parentId">
           <el-tree-select
             v-model="formData.parentId"
@@ -153,7 +148,7 @@
           <el-input-number
             v-model="formData.sort"
             controls-position="right"
-            style="width: 100px"
+            class="w-field-sm"
             :min="0"
           />
         </el-form-item>
@@ -196,8 +191,8 @@ defineOptions({
   inheritAttrs: false,
 });
 
-const tableWrapperRef = ref<HTMLElement | null>(null);
-const { toggle: toggleFullscreen } = useFullscreen(tableWrapperRef);
+const pageContentRef = ref<HTMLElement | null>(null);
+const { toggle: toggleFullscreen } = useFullscreen(pageContentRef);
 
 const queryFormRef = ref<FormInstance>();
 const deptFormRef = ref<FormInstance>();

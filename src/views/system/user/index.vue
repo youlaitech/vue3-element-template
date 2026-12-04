@@ -14,21 +14,21 @@
     </aside>
 
     <div class="page-main">
-      <el-card ref="tableWrapperRef" class="page-content" shadow="never">
+      <el-card ref="pageContentRef" class="page-content" shadow="never">
         <div class="page-filter">
           <el-form ref="queryFormRef" :model="params" :inline="true" label-width="auto">
             <el-form-item label="关键字" prop="keywords">
               <el-input
                 v-model="params.keywords"
+                class="w-field-md"
                 placeholder="用户名/昵称/手机号"
                 clearable
-                style="width: 180px"
                 @keyup.enter="handleQuery"
               />
             </el-form-item>
 
             <el-form-item label="状态" prop="status">
-              <el-select v-model="params.status" placeholder="全部" clearable style="width: 112px">
+              <el-select v-model="params.status" class="w-field-sm" placeholder="全部" clearable>
                 <el-option label="正常" :value="CommonStatus.ENABLED" />
                 <el-option label="禁用" :value="CommonStatus.DISABLED" />
               </el-select>
@@ -37,13 +37,13 @@
             <el-form-item label="创建时间" prop="createTime">
               <el-date-picker
                 v-model="params.createTime"
+                class="w-field-lg"
                 :editable="false"
                 type="daterange"
                 range-separator="~"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
                 value-format="YYYY-MM-DD"
-                style="width: 240px"
               />
             </el-form-item>
 
@@ -56,12 +56,12 @@
 
         <div class="page-toolbar">
           <div class="page-toolbar__left">
-            <el-button v-hasPerm="['sys:user:create']" type="primary" @click="handleCreateClick">
+            <el-button v-hasPerm="['sys:user:create']" type="primary" @click="handleCreate">
               <el-icon><Plus /></el-icon>
               新增
             </el-button>
             <el-button
-              v-hasPerm="'sys:user:delete'"
+              v-hasPerm="['sys:user:delete']"
               type="danger"
               plain
               :disabled="!hasSelection"
@@ -74,7 +74,7 @@
           <div class="page-toolbar__right">
             <el-tooltip content="导入" placement="top">
               <el-button
-                v-hasPerm="'sys:user:import'"
+                v-hasPerm="['sys:user:import']"
                 class="page-icon-btn"
                 @click="openImportDialog"
               >
@@ -82,7 +82,11 @@
               </el-button>
             </el-tooltip>
             <el-tooltip content="导出" placement="top">
-              <el-button v-hasPerm="'sys:user:export'" class="page-icon-btn" @click="handleExport">
+              <el-button
+                v-hasPerm="['sys:user:export']"
+                class="page-icon-btn"
+                @click="handleExport"
+              >
                 <el-icon><Download /></el-icon>
               </el-button>
             </el-tooltip>
@@ -175,7 +179,7 @@
                     v-if="hasPerm('sys:user:update')"
                     link
                     size="small"
-                    @click="handleEditClick(scope.row.id)"
+                    @click="handleEdit(scope.row.id)"
                   >
                     编辑
                   </el-button>
@@ -217,10 +221,10 @@
     <el-drawer
       v-model="dialogState.visible"
       :title="dialogState.title"
-      :size="drawerSize"
+      size="min(90vw, 600px)"
       @close="closeDialog"
     >
-      <el-form ref="userFormRef" :model="formData" :rules="rules" label-width="88px">
+      <el-form ref="userFormRef" :model="formData" :rules="rules" label-width="100px">
         <el-form-item label="用户名" prop="username">
           <el-input
             v-model="formData.username"
@@ -281,7 +285,7 @@
 
       <template #footer>
         <div class="dialog-footer">
-          <el-button type="primary" @click="handleSubmit">确 定</el-button>
+          <el-button type="primary" :loading="submitting" @click="handleSubmit">确 定</el-button>
           <el-button @click="closeDialog">取 消</el-button>
         </div>
       </template>
@@ -289,15 +293,15 @@
 
     <!-- 重置密码 -->
     <el-dialog
-      v-model="resetPasswordDialog.visible"
+      v-model="resetPasswordDialogState.visible"
       title="重置密码"
       :width="resetPasswordDialogWidth"
       @closed="clearResetPasswordState"
     >
-      <div class="mb-16px">
-        用户：{{ resetPasswordDialog.nickname || resetPasswordDialog.username || "-" }}
-        <span v-if="resetPasswordDialog.nickname && resetPasswordDialog.username">
-          （{{ resetPasswordDialog.username }}）
+      <div class="mb-4">
+        用户：{{ resetPasswordDialogState.nickname || resetPasswordDialogState.username || "-" }}
+        <span v-if="resetPasswordDialogState.nickname && resetPasswordDialogState.username">
+          （{{ resetPasswordDialogState.username }}）
         </span>
       </div>
 
@@ -305,7 +309,7 @@
         ref="resetPasswordFormRef"
         :model="resetPasswordForm"
         :rules="resetPasswordRules"
-        label-width="84px"
+        label-width="100px"
       >
         <el-form-item label="新密码" prop="password">
           <el-input
@@ -363,8 +367,8 @@ defineOptions({
 const appStore = useAppStore();
 const userStore = useUserStore();
 
-const tableWrapperRef = ref<HTMLElement | null>(null);
-const { toggle: toggleFullscreen } = useFullscreen(tableWrapperRef);
+const pageContentRef = ref<HTMLElement | null>(null);
+const { toggle: toggleFullscreen } = useFullscreen(pageContentRef);
 
 const queryFormRef = ref<FormInstance>();
 const userFormRef = ref<FormInstance>();
@@ -391,6 +395,7 @@ const dialogState = reactive({
 });
 
 const importDialogVisible = ref(false);
+const submitting = ref(false);
 const resetPasswordSubmitting = ref(false);
 
 const initialFormData: UserForm = {
@@ -403,7 +408,7 @@ type ResetPasswordForm = {
   password: string;
 };
 
-const resetPasswordDialog = reactive({
+const resetPasswordDialogState = reactive({
   visible: false,
   userId: "",
   username: "",
@@ -416,8 +421,6 @@ const resetPasswordForm = reactive<ResetPasswordForm>({
 
 const deptOptions = ref<OptionItem[]>([]);
 const roleOptions = ref<OptionItem[]>([]);
-
-const drawerSize = computed(() => (appStore.device === DeviceEnum.DESKTOP ? "600px" : "90%"));
 
 const resetPasswordDialogWidth = computed(() =>
   appStore.device === DeviceEnum.DESKTOP ? "420px" : "90%",
@@ -502,7 +505,7 @@ function resetForm(): void {
 /**
  * 打开新增弹窗
  */
-async function handleCreateClick(): Promise<void> {
+async function handleCreate(): Promise<void> {
   dialogState.title = "新增用户";
   await loadFormOptions();
   openDialog();
@@ -511,7 +514,7 @@ async function handleCreateClick(): Promise<void> {
 /**
  * 打开编辑弹窗并回填数据
  */
-async function handleEditClick(id: string): Promise<void> {
+async function handleEdit(id: string): Promise<void> {
   dialogState.title = "修改用户";
   await loadFormOptions();
   const data = await UserAPI.getFormData(id);
@@ -523,13 +526,10 @@ async function handleEditClick(id: string): Promise<void> {
  * 校验并提交用户资料
  */
 const handleSubmit = useDebounceFn(async () => {
-  const valid = await userFormRef.value?.validate().then(
-    () => true,
-    () => false,
-  );
+  const valid = await userFormRef.value?.validate().catch(() => false);
   if (!valid) return;
 
-  loading.value = true;
+  submitting.value = true;
   try {
     if (formData.id) {
       await UserAPI.update(formData.id, formData);
@@ -541,7 +541,7 @@ const handleSubmit = useDebounceFn(async () => {
     closeDialog();
     handleQuery();
   } finally {
-    loading.value = false;
+    submitting.value = false;
   }
 }, 300);
 
@@ -612,10 +612,10 @@ function openImportDialog(): void {
  * @param row 用户行数据
  */
 function openResetPasswordDialog(row: UserItem): void {
-  resetPasswordDialog.userId = row.id;
-  resetPasswordDialog.username = row.username ?? "";
-  resetPasswordDialog.nickname = row.nickname ?? "";
-  resetPasswordDialog.visible = true;
+  resetPasswordDialogState.userId = row.id;
+  resetPasswordDialogState.username = row.username ?? "";
+  resetPasswordDialogState.nickname = row.nickname ?? "";
+  resetPasswordDialogState.visible = true;
 
   nextTick(() => {
     resetPasswordFormRef.value?.clearValidate();
@@ -626,7 +626,7 @@ function openResetPasswordDialog(row: UserItem): void {
  * 关闭重置密码弹窗
  */
 function closeResetPasswordDialog(): void {
-  resetPasswordDialog.visible = false;
+  resetPasswordDialogState.visible = false;
 }
 
 /**
@@ -636,9 +636,9 @@ function clearResetPasswordState(): void {
   resetPasswordFormRef.value?.resetFields();
   resetPasswordFormRef.value?.clearValidate();
   resetPasswordForm.password = "";
-  resetPasswordDialog.userId = "";
-  resetPasswordDialog.username = "";
-  resetPasswordDialog.nickname = "";
+  resetPasswordDialogState.userId = "";
+  resetPasswordDialogState.username = "";
+  resetPasswordDialogState.nickname = "";
 }
 
 /**
@@ -649,11 +649,11 @@ const handleResetPasswordSubmit = useDebounceFn(async () => {
     () => true,
     () => false,
   );
-  if (!valid || !resetPasswordDialog.userId) return;
+  if (!valid || !resetPasswordDialogState.userId) return;
 
   resetPasswordSubmitting.value = true;
   try {
-    await UserAPI.resetPassword(resetPasswordDialog.userId, resetPasswordForm.password);
+    await UserAPI.resetPassword(resetPasswordDialogState.userId, resetPasswordForm.password);
     ElMessage.success("密码重置成功");
     closeResetPasswordDialog();
   } finally {

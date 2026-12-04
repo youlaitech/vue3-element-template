@@ -17,7 +17,7 @@
           />
           <input
             ref="fileInput"
-            class="profile-avatar__input"
+            class="hidden"
             type="file"
             accept="image/*"
             @change="handleFileChange"
@@ -102,7 +102,7 @@
           </header>
 
           <div class="profile-tags">
-            <el-tag v-for="role in roleList" :key="role" class="m-0" size="small" effect="light">
+            <el-tag v-for="role in roleList" :key="role" size="small" effect="light">
               {{ role }}
             </el-tag>
             <span v-if="!roleList.length" class="profile-empty">暂无角色</span>
@@ -204,14 +204,14 @@
       </main>
     </div>
 
-    <el-dialog v-model="dialogState.visible" :title="dialogState.title" width="520px">
+    <el-dialog v-model="dialogState.visible" :title="dialogState.title" width="480px">
       <el-form
         v-if="dialogState.type === DialogType.ACCOUNT"
         ref="userProfileFormRef"
         :model="userProfileForm"
         :rules="userProfileRules"
-        label-width="88px"
-        class="pr-10px"
+        label-width="100px"
+        class="pr-[10px]"
       >
         <el-form-item label="昵称" prop="nickname">
           <el-input v-model="userProfileForm.nickname" placeholder="请输入昵称" />
@@ -226,8 +226,8 @@
         ref="passwordChangeFormRef"
         :model="passwordChangeForm"
         :rules="passwordChangeRules"
-        label-width="88px"
-        class="pr-10px"
+        label-width="100px"
+        class="pr-[10px]"
       >
         <el-form-item label="原密码" prop="oldPassword">
           <el-input v-model="passwordChangeForm.oldPassword" type="password" show-password />
@@ -245,8 +245,8 @@
         ref="mobileBindingFormRef"
         :model="mobileUpdateForm"
         :rules="mobileBindingRules"
-        label-width="88px"
-        class="pr-10px"
+        label-width="100px"
+        class="pr-[10px]"
       >
         <el-form-item label="手机号码" prop="mobile">
           <el-input v-model="mobileUpdateForm.mobile" />
@@ -270,8 +270,8 @@
         ref="emailBindingFormRef"
         :model="emailUpdateForm"
         :rules="emailBindingRules"
-        label-width="88px"
-        class="pr-10px"
+        label-width="100px"
+        class="pr-[10px]"
       >
         <el-form-item label="邮箱" prop="email">
           <el-input v-model="emailUpdateForm.email" />
@@ -291,7 +291,7 @@
       </el-form>
 
       <template #footer>
-        <span class="inline-flex gap-2">
+        <span class="profile-dialog__actions">
           <el-button @click="handleCancel">取消</el-button>
           <el-button type="primary" @click="handleSubmit">确定</el-button>
         </span>
@@ -1074,10 +1074,6 @@ onBeforeUnmount(() => {
   border: 2px solid var(--content-bg);
 }
 
-.profile-avatar__input {
-  display: none;
-}
-
 .profile-page__layout {
   display: grid;
   grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
@@ -1415,5 +1411,10 @@ onBeforeUnmount(() => {
   .profile-info__item {
     gap: 4px;
   }
+}
+
+.profile-dialog__actions {
+  display: inline-flex;
+  gap: 8px;
 }
 </style>

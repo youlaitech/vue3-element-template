@@ -111,7 +111,11 @@ const useMenuColors = computed(
 </script>
 
 <style lang="scss" scoped>
-@use "@/styles/mixins" as *;
+@use "@/styles/variables" as *;
+
+.header-menu__title {
+  margin-left: 4px;
+}
 
 .layout-header {
   position: sticky;
@@ -220,8 +224,8 @@ const useMenuColors = computed(
 }
 
 .layout-container {
-  @include app-main-height;
   display: flex;
+  height: calc(100vh - $navbar-height);
   padding-top: 0;
 }
 
@@ -240,7 +244,7 @@ const useMenuColors = computed(
   }
 
   :deep(.el-scrollbar) {
-    @include sidebar-scroll-height-with-toggle;
+    height: calc(100vh - $navbar-height - $sidebar-toggle-height);
 
     .el-scrollbar__wrap {
       overflow-x: hidden !important;

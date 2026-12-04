@@ -8,7 +8,7 @@
     @close="handleClose"
   >
     <!-- 步骤导航 -->
-    <el-steps class="drawer-steps" :active="currentStep" align-center finish-status="success">
+    <el-steps class="pt-5" :active="currentStep" align-center finish-status="success">
       <el-step v-for="step in STEPS" :key="step.step">
         <template #icon>
           <el-icon :size="20"><component :is="step.icon" /></el-icon>
@@ -18,8 +18,9 @@
       </el-step>
     </el-steps>
 
+    <!-- AI 入口与结果合成一条：空闲时是入口，填充后是改动摘要与撤销；前端开关关闭时整体隐藏 -->
     <!-- 步骤内容 -->
-    <div class="drawer-content mt-5">
+    <div class="drawer-content">
       <BasicConfigStep
         v-show="currentStep === STEP.BASIC_CONFIG"
         ref="basicConfigRef"
@@ -57,13 +58,13 @@
     <!-- 底部操作栏 -->
     <template #footer>
       <div class="drawer-footer">
-        <div class="flex gap-3">
+        <div class="drawer-footer__group">
           <el-button v-if="currentStep > STEP.BASIC_CONFIG" @click="handlePrev">
             <el-icon><Back /></el-icon>
             {{ STEPS[currentStep].prevText }}
           </el-button>
         </div>
-        <div class="flex gap-3">
+        <div class="drawer-footer__group">
           <el-button @click="handleClose">取消</el-button>
           <el-button type="primary" :loading="loading" @click="handleNext">
             {{ STEPS[currentStep].nextText }}
@@ -310,24 +311,130 @@ function handleClose() {
 defineExpose({ open });
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
+.drawer-footer__group {
+  display: flex;
+  gap: 12px;
+}
+
 .gen-drawer {
-  // body 默认 20px 上内边距落在滚动容器内，滚动内容会从头顶露出，上间距改由步骤条承担
+  // body 默认 20px 上内边距落在滚动容器内，吸顶的 AI 条上方会露出滚动内容，把它挪到步骤条上
   :deep(.el-drawer__body) {
     padding-top: 0;
   }
 }
 
-.drawer-steps {
-  padding-top: 20px;
-}
-
 .drawer-content {
   min-height: 400px;
+  margin-top: 20px;
 }
 .drawer-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+.ai-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 16px;
+  margin-top: 16px;
+  background: linear-gradient(
+    135deg,
+    var(--el-color-primary-light-9),
+    var(--el-color-primary-light-8)
+  );
+  border-radius: 10px;
+
+  // 填充后加深描边，标记为结果条
+  &.is-filled {
+    border: 1px solid var(--el-color-primary-light-7);
+  }
+
+  .ai-bar-icon {
+    flex: none;
+    font-size: 28px;
+    color: var(--el-color-primary);
+  }
+
+  .ai-bar-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ai-bar-title {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--el-text-color-primary);
+  }
+
+  .ai-bar-state {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--el-text-color-secondary);
+  }
+
+  .ai-bar-desc {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--el-text-color-secondary);
+
+    b {
+      font-weight: 600;
+      color: var(--el-color-primary);
+    }
+  }
+
+  .ai-bar-actions {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    align-items: center;
+  }
+}
+.ai-diff-summary {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--el-text-color-secondary);
+}
+.ai-diff-hint {
+  margin-left: auto;
+  color: var(--el-text-color-placeholder);
+}
+.ai-diff-table {
+  :deep(.el-table__row) {
+    cursor: pointer;
+  }
+}
+.ai-diff-field {
+  margin-right: 6px;
+  font-weight: 600;
+}
+.ai-diff-from {
+  padding: 1px 6px;
+  color: var(--el-text-color-secondary);
+  background: var(--el-fill-color);
+  border-radius: 4px;
+}
+.ai-diff-arrow {
+  margin: 0 6px;
+  font-size: 12px;
+  color: var(--el-text-color-placeholder);
+}
+.ai-diff-to {
+  padding: 1px 6px;
+  font-weight: 600;
+  color: var(--el-color-primary);
+  background: var(--el-color-primary-light-9);
+  border-radius: 4px;
 }
 </style>

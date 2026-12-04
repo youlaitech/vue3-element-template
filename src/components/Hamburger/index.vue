@@ -46,7 +46,7 @@ function toggleClick() {
 }
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .hamburger-wrapper {
   display: flex;
   align-items: center;

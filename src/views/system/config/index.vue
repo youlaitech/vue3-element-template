@@ -101,7 +101,7 @@
     <el-dialog
       v-model="dialogState.visible"
       :title="dialogState.title"
-      width="500px"
+      width="480px"
       :close-on-click-modal="!isSaving"
       :close-on-press-escape="!isSaving"
       :show-close="!isSaving"

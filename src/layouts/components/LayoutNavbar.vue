@@ -1,6 +1,6 @@
 <template>
   <div class="layout-navbar">
-    <div class="flex-y-center">
+    <div class="layout-navbar__main">
       <Hamburger :is-active="sidebarState.opened" @toggle-click="sidebarState.toggle" />
       <Breadcrumb />
     </div>
@@ -47,6 +47,11 @@ const sidebarState = computed(() =>
   padding: 0 16px 0 8px;
   background-color: var(--content-bg);
   border-bottom: 1px solid var(--border-color);
+
+  &__main {
+    display: flex;
+    align-items: center;
+  }
 
   &__actions {
     display: flex;

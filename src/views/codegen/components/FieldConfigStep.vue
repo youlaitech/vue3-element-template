@@ -22,7 +22,7 @@
 
       <!-- 批量操作 -->
       <div class="bulk-actions">
-        <span class="text-sm text-gray-500">批量:</span>
+        <span class="field-config__bulk-label">批量:</span>
         <el-dropdown @command="(cmd: any) => bulkSet(cmd.key, cmd.value)">
           <el-button size="small" type="primary" plain>
             <el-icon><Search /></el-icon>
@@ -74,7 +74,7 @@
     <div v-loading="loading" :element-loading-text="loadingText" class="field-cards-wrap">
       <div ref="listRef" class="field-cards">
         <div v-for="row in fieldConfigs" :key="row.columnName" class="field-card">
-          <el-icon class="sortable-handle cursor-move text-gray-400 hover:text-primary">
+          <el-icon class="sortable-handle field-config__drag">
             <Rank />
           </el-icon>
           <span class="field-column" :title="row.columnName">{{ row.columnName }}</span>
@@ -259,7 +259,21 @@ onBeforeUnmount(() => {
 });
 </script>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
+.field-config__bulk-label {
+  font-size: 14px;
+  color: var(--el-text-color-regular);
+}
+
+.field-config__drag {
+  color: var(--el-text-color-placeholder);
+  cursor: move;
+
+  &:hover {
+    color: var(--el-color-primary);
+  }
+}
+
 .field-config-step {
   .stats-bar {
     display: flex;
@@ -311,6 +325,20 @@ onBeforeUnmount(() => {
 
     &:hover {
       border-color: var(--el-border-color);
+    }
+
+    // AI 改动过的字段：左侧标记 + 淡色底
+    &.is-ai {
+      background: var(--el-color-primary-light-9);
+      border-color: var(--el-color-primary-light-7);
+      box-shadow: inset 3px 0 0 0 var(--el-color-primary);
+    }
+
+    // 从 AI 改动明细定位过来：用 outline 描边，不和 is-ai 的 box-shadow 打架
+    &.is-located {
+      outline: 2px solid var(--el-color-primary-light-5);
+      outline-offset: 1px;
+      border-color: var(--el-color-primary);
     }
 
     // 列名与类型固定宽度，保证各字段纵向对齐好扫读
@@ -385,6 +413,10 @@ onBeforeUnmount(() => {
       }
     }
   }
+}
+
+.ai-change-line {
+  line-height: 1.7;
 }
 
 .sortable-ghost {

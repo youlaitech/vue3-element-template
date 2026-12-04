@@ -141,7 +141,7 @@
           v-if="settingsStore.resolvedTheme !== ThemeMode.DARK"
           class="layout-settings__item layout-settings__item--sidebar-color"
         >
-          <span class="layout-settings__item-label text-xs">侧边栏配色</span>
+          <span class="layout-settings__label layout-settings__item-label">侧边栏配色</span>
           <el-radio-group
             v-model="sidebarColor"
             class="layout-settings__item-control"
@@ -524,8 +524,9 @@ function handleCloseDrawer(): void {
       border-bottom: none;
     }
 
-    > .text-xs {
+    > .layout-settings__label {
       flex-shrink: 0;
+      font-size: 12px;
       color: var(--el-text-color-regular);
       white-space: nowrap;
     }
@@ -574,6 +575,7 @@ function handleCloseDrawer(): void {
     min-height: 0;
     padding-top: 10px;
     padding-bottom: 12px;
+
     border-bottom: 1px solid var(--el-border-color-lighter);
   }
 }
@@ -635,19 +637,7 @@ function handleCloseDrawer(): void {
   gap: 6px;
 }
 
-.palette-option {
-  display: grid;
-  gap: 5px;
-  align-content: center;
-  justify-items: start;
-  width: 100%;
-  height: 44px;
-  padding: 6px 8px;
-  font: inherit;
-  color: var(--el-text-color-regular);
-  text-align: left;
-  appearance: none;
-  cursor: pointer;
+%option-surface {
   background: var(--el-bg-color);
   border: 1px solid var(--el-border-color-lighter);
   border-radius: 8px;
@@ -660,6 +650,23 @@ function handleCloseDrawer(): void {
     background: var(--el-fill-color-lighter);
     border-color: var(--el-color-primary-light-5);
   }
+}
+
+.palette-option {
+  @extend %option-surface;
+
+  display: grid;
+  gap: 5px;
+  align-content: center;
+  justify-items: start;
+  width: 100%;
+  height: 44px;
+  padding: 6px 8px;
+  font: inherit;
+  color: var(--el-text-color-regular);
+  text-align: left;
+  appearance: none;
+  cursor: pointer;
 
   &.is-active {
     background: var(--el-color-primary-light-9);
@@ -778,16 +785,6 @@ function handleCloseDrawer(): void {
   color: var(--el-text-color-regular);
 }
 
-.custom-color-row__value {
-  display: none;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  font-size: 12px;
-  color: var(--el-text-color-secondary);
-  white-space: nowrap;
-}
-
 .custom-color-row :deep(.el-color-picker) {
   width: 28px;
   height: 28px;
@@ -811,22 +808,12 @@ function handleCloseDrawer(): void {
 }
 
 .settings-layout-select__item {
+  @extend %option-surface;
+
   position: relative;
   height: 72px;
   overflow: hidden;
   cursor: pointer;
-  background: var(--el-bg-color);
-  border: 1px solid var(--el-border-color-lighter);
-  border-radius: 8px;
-  transition:
-    background-color 0.18s,
-    border-color 0.18s,
-    box-shadow 0.18s;
-
-  &:hover {
-    background: var(--el-fill-color-lighter);
-    border-color: var(--el-color-primary-light-5);
-  }
 
   .settings-layout-preview {
     position: relative;
@@ -1068,13 +1055,6 @@ function handleCloseDrawer(): void {
       background: var(--el-color-primary-light-9);
       border-color: var(--el-color-primary-light-6);
     }
-  }
-}
-
-:deep(.copy-config-dialog) {
-  .el-message-box__content {
-    max-height: 400px;
-    overflow-y: auto;
   }
 }
 </style>

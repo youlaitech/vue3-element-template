@@ -121,7 +121,6 @@ declare module 'vue' {
     SizeSelect: typeof import('./../src/components/SizeSelect/index.vue')['default']
     TableList: typeof import('./../src/views/codegen/components/TableList.vue')['default']
     TableSelect: typeof import('./../src/components/TableSelect/index.vue')['default']
-    TextScroll: typeof import('./../src/components/TextScroll/index.vue')['default']
     ThemeSwitcher: typeof import('./../src/components/ThemeSwitcher/index.vue')['default']
     UserDeptTree: typeof import('./../src/views/system/user/components/UserDeptTree.vue')['default']
     UserImportDialog: typeof import('./../src/views/system/user/components/UserImportDialog.vue')['default']

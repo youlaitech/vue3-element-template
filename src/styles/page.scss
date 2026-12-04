@@ -282,6 +282,20 @@
   }
 }
 
+// 表单控件宽度刻度：短选项 / 关键字 / 日期区间
+// Element Plus 给 .el-select / .el-input / .el-date-editor 写了 width，需要 !important 才盖得住
+.w-field-sm {
+  width: 120px !important;
+}
+
+.w-field-md {
+  width: 180px !important;
+}
+
+.w-field-lg {
+  width: 260px !important;
+}
+
 .page-pagination {
   flex-shrink: 0;
 }
