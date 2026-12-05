@@ -173,7 +173,10 @@
                   "
                 >
                   <el-icon>
-                    <component :is="scope.row[col.prop].replace('el-icon-', '')" />
+                    <component
+                      :is="resolveEpIcon(scope.row[col.prop].replace('el-icon-', ''))"
+                      v-if="resolveEpIcon(scope.row[col.prop].replace('el-icon-', ''))"
+                    />
                   </el-icon>
                 </template>
                 <template v-else>
@@ -361,7 +364,7 @@
                   <el-link
                     v-if="tableConfig.importTemplate"
                     type="primary"
-                    icon="download"
+                    :icon="Download"
                     underline="never"
                     @click="handleDownloadTemplate"
                   >
@@ -392,7 +395,20 @@
 
 <script setup lang="ts">
 import { hasPerm } from "@/utils/permission";
-import { ArrowDown } from "@element-plus/icons-vue";
+import { resolveEpIcon } from "@/utils/ep-icons";
+import {
+  ArrowDown,
+  Delete,
+  Download,
+  Edit,
+  Operation,
+  Plus,
+  Refresh,
+  Search,
+  Upload,
+  UploadFilled,
+  View,
+} from "@element-plus/icons-vue";
 import { useDateFormat } from "@vueuse/core";
 import {
   genFileId,
@@ -434,15 +450,15 @@ const emit = defineEmits<{
 
 const config = computed(() => props.tableConfig);
 const builtInActions: Record<string, Omit<CrudAction, "key">> = {
-  create: { label: "新增", buttonProps: { icon: "plus", type: "success" }, permission: "create" },
-  delete: { label: "删除", buttonProps: { icon: "delete", type: "danger" }, permission: "delete" },
-  import: { label: "导入", buttonProps: { icon: "upload", type: "" }, permission: "import" },
-  export: { label: "导出", buttonProps: { icon: "download", type: "" }, permission: "export" },
-  refresh: { label: "刷新", buttonProps: { icon: "refresh", type: "" }, permission: "*:*:*" },
-  columns: { label: "列设置", buttonProps: { icon: "operation", type: "" }, permission: "*:*:*" },
-  search: { label: "搜索", buttonProps: { icon: "search", type: "" }, permission: "list" },
-  view: { label: "查看", buttonProps: { icon: "view", type: "primary" }, permission: "update" },
-  edit: { label: "编辑", buttonProps: { icon: "edit", type: "primary" }, permission: "update" },
+  create: { label: "新增", buttonProps: { icon: Plus, type: "success" }, permission: "create" },
+  delete: { label: "删除", buttonProps: { icon: Delete, type: "danger" }, permission: "delete" },
+  import: { label: "导入", buttonProps: { icon: Upload, type: "" }, permission: "import" },
+  export: { label: "导出", buttonProps: { icon: Download, type: "" }, permission: "export" },
+  refresh: { label: "刷新", buttonProps: { icon: Refresh, type: "" }, permission: "*:*:*" },
+  columns: { label: "列设置", buttonProps: { icon: Operation, type: "" }, permission: "*:*:*" },
+  search: { label: "搜索", buttonProps: { icon: Search, type: "" }, permission: "list" },
+  view: { label: "查看", buttonProps: { icon: View, type: "primary" }, permission: "update" },
+  edit: { label: "编辑", buttonProps: { icon: Edit, type: "primary" }, permission: "update" },
 };
 
 const rowKey = props.tableConfig.rowKey ?? "id";

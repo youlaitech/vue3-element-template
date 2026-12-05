@@ -20,13 +20,12 @@
 </template>
 
 <script setup lang="ts">
+import { Search } from "@element-plus/icons-vue";
 import DeptAPI from "@/api/system/dept";
 import type { OptionItem } from "@/api/common";
 import type { TreeNodeData } from "element-plus/es/components/tree";
 
-/**
- * 用户部门树：按部门筛选用户
- */
+// 用户部门树：按部门筛选用户
 const props = defineProps({
   modelValue: {
     type: [String, Number],
@@ -38,9 +37,7 @@ const deptList = ref<OptionItem[]>();
 const deptTreeRef = ref();
 const deptName = ref("");
 
-/**
- * 选中部门时上抛部门 ID
- */
+// 选中部门时上抛部门 ID
 const emits = defineEmits(["node-click"]);
 
 const deptId = useVModel(props, "modelValue", emits);

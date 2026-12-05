@@ -159,6 +159,20 @@
 </template>
 
 <script setup lang="ts">
+import {
+  Box,
+  Coin,
+  Collection,
+  Delete,
+  Document,
+  DocumentChecked,
+  Folder,
+  MagicStick,
+  OfficeBuilding,
+  QuestionFilled,
+  SetUp,
+  User,
+} from "@element-plus/icons-vue";
 import type { GenConfigForm } from "@/api/codegen";
 import type { OptionItem } from "@/api/common";
 

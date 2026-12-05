@@ -142,6 +142,18 @@
 </template>
 
 <script setup lang="ts">
+import {
+  CopyDocument,
+  Cpu,
+  Document,
+  DocumentCopy,
+  Download,
+  Files,
+  FolderOpened,
+  Grid,
+  Monitor,
+  View,
+} from "@element-plus/icons-vue";
 import "codemirror/mode/javascript/javascript.js";
 import Codemirror from "codemirror-editor-vue3";
 import type { CmComponentRef } from "codemirror-editor-vue3";
@@ -151,9 +163,7 @@ import type { GenConfigForm } from "@/api/codegen";
 import { getFileIcon } from "../utils/tree-builder";
 import type { TreeNode } from "../utils/tree-builder";
 
-/**
- * 代码预览步骤
- */
+// 代码预览步骤
 const props = defineProps<{
   genConfigFormData: GenConfigForm;
   previewScope: "all" | "frontend" | "backend";
@@ -165,9 +175,7 @@ const props = defineProps<{
   tableName: string;
 }>();
 
-/**
- * 上抛预览范围变化与文件点击
- */
+// 上抛预览范围变化与文件点击
 const emit = defineEmits<{
   (_e: "update:previewScope", _val: "all" | "frontend" | "backend"): void;
   (_e: "update:previewTypes", _val: string[]): void;

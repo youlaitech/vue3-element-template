@@ -8,7 +8,6 @@ import "uno.css";
 import { setupDirective } from "@/directives";
 import { setupRouter } from "@/router";
 import { setupStore } from "@/stores";
-import * as ElementPlusIcons from "@element-plus/icons-vue";
 import { setupPermissionGuard } from "@/router/guards";
 
 const app = createApp(App);
@@ -16,8 +15,6 @@ const app = createApp(App);
 setupDirective(app);
 setupRouter(app);
 setupStore(app);
-
-Object.entries(ElementPlusIcons).forEach(([name, comp]) => app.component(name, comp));
 
 setupPermissionGuard();
 

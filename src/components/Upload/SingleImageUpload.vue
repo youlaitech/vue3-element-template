@@ -32,13 +32,12 @@
 </template>
 
 <script setup lang="ts">
+import { CircleCloseFilled, Plus } from "@element-plus/icons-vue";
 import type { UploadRawFile, UploadRequestOptions } from "element-plus";
 import FileAPI from "@/api/file";
 import type { FileInfo } from "@/api/file";
 
-/**
- * 单图上传：仅保留一张图片
- */
+// 单图上传：仅保留一张图片
 const props = defineProps({
   /** 请求携带的额外参数 */
   data: {

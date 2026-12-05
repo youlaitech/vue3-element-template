@@ -343,6 +343,16 @@
 </template>
 
 <script setup lang="ts">
+import {
+  ArrowLeft,
+  ArrowRight,
+  Delete,
+  Download,
+  FullScreen,
+  Plus,
+  Refresh,
+  Upload,
+} from "@element-plus/icons-vue";
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from "element-plus";
 
 import UserAPI from "@/api/system/user";

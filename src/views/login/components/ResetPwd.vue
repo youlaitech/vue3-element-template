@@ -22,11 +22,10 @@
   </div>
 </template>
 <script setup lang="ts">
+import { User } from "@element-plus/icons-vue";
 import type { FormInstance } from "element-plus";
 
-/**
- * 切换登录或重置密码表单
- */
+// 切换登录或重置密码表单
 const emit = defineEmits(["update:modelValue"]);
 /**
  * 切回登录表单

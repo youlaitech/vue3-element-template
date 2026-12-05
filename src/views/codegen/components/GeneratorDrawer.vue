@@ -11,7 +11,9 @@
     <el-steps class="pt-5" :active="currentStep" align-center finish-status="success">
       <el-step v-for="step in STEPS" :key="step.step">
         <template #icon>
-          <el-icon :size="20"><component :is="step.icon" /></el-icon>
+          <el-icon :size="20">
+            <component :is="resolveEpIcon(step.icon)" v-if="resolveEpIcon(step.icon)" />
+          </el-icon>
         </template>
         <template #title>{{ step.title }}</template>
         <template #description>{{ step.description }}</template>
@@ -106,6 +108,8 @@
 </template>
 
 <script setup lang="ts">
+import { Back, Download, FolderOpened, Right } from "@element-plus/icons-vue";
+import { resolveEpIcon } from "@/utils/ep-icons";
 import GeneratorAPI from "@/api/codegen";
 import { useGenConfig } from "../composables/useGenConfig";
 import { useCodePreview } from "../composables/useCodePreview";

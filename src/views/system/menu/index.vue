@@ -68,7 +68,10 @@
                   }"
                 >
                   <el-icon v-if="scope.row.icon?.startsWith('el-icon')">
-                    <component :is="scope.row.icon.replace('el-icon-', '')" />
+                    <component
+                      :is="resolveEpIcon(scope.row.icon.replace('el-icon-', ''))"
+                      v-if="resolveEpIcon(scope.row.icon.replace('el-icon-', ''))"
+                    />
                   </el-icon>
                   <span v-else :class="getMenuIconClass(scope.row)" />
                 </span>
@@ -491,6 +494,7 @@ import {
 import { usePermissionStore } from "@/stores/permission";
 import { CommonStatus, MenuTypeEnum } from "@/enums";
 import { isValidURL, joinRoutePath } from "@/utils";
+import { resolveEpIcon } from "@/utils/ep-icons";
 
 defineOptions({
   name: "SysMenu",

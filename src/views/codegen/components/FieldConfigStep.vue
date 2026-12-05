@@ -170,6 +170,7 @@
 </template>
 
 <script setup lang="ts">
+import { EditPen, List, Rank, Search } from "@element-plus/icons-vue";
 import Sortable from "sortablejs";
 import type { SortableEvent } from "sortablejs";
 import { FormTypeEnum, QueryTypeEnum } from "@/enums/codegen";

@@ -71,6 +71,7 @@
 </template>
 
 <script setup lang="ts">
+import { ArrowRight, Bell } from "@element-plus/icons-vue";
 import { useNotice } from "./useNotice";
 
 const {
