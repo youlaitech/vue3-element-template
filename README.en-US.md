@@ -53,16 +53,16 @@
 
 <table align="center">
   <tr>
-    <td><img alt="PC Preview 1" width="400" src="./src/assets/images/preview/pc-01.png"></td>
-    <td><img alt="PC Preview 2" width="400" src="./src/assets/images/preview/pc-02.png"></td>
+    <td><img alt="Login" width="400" src="./public/images/preview/login.png"></td>
+    <td><img alt="Dashboard" width="400" src="./public/images/preview/dashboard.png"></td>
   </tr>
   <tr>
-    <td><img alt="PC Preview 3" width="400" src="./src/assets/images/preview/pc-03.png"></td>
-    <td><img alt="PC Preview 4" width="400" src="./src/assets/images/preview/pc-04.png"></td>
+    <td><img alt="User" width="400" src="./public/images/preview/user.png"></td>
+    <td><img alt="Role" width="400" src="./public/images/preview/role.png"></td>
   </tr>
   <tr>
-    <td><img alt="PC Preview 5" width="400" src="./src/assets/images/preview/pc-05.png"></td>
-    <td><img alt="PC Preview 6" width="400" src="./src/assets/images/preview/pc-06.png"></td>
+    <td><img alt="Menu" width="400" src="./public/images/preview/menu.png"></td>
+    <td><img alt="Code Generation" width="400" src="./public/images/preview/codegen.png"></td>
   </tr>
 </table>
 
@@ -70,10 +70,10 @@
 
 <table align="center">
   <tr>
-    <td><img alt="APP Preview 1" width="200" src="./src/assets/images/preview/app-01.png"></td>
-    <td><img alt="APP Preview 2" width="200" src="./src/assets/images/preview/app-02.png"></td>
-    <td><img alt="APP Preview 3" width="200" src="./src/assets/images/preview/app-03.png"></td>
-    <td><img alt="APP Preview 4" width="200" src="./src/assets/images/preview/app-04.png"></td>
+    <td><img alt="APP Preview 1" width="200" src="./public/images/preview/app-01.png"></td>
+    <td><img alt="APP Preview 2" width="200" src="./public/images/preview/app-02.png"></td>
+    <td><img alt="APP Preview 3" width="200" src="./public/images/preview/app-03.png"></td>
+    <td><img alt="APP Preview 4" width="200" src="./public/images/preview/app-04.png"></td>
   </tr>
 </table>
 

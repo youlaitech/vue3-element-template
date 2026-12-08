@@ -41,16 +41,16 @@
 
 <table align="center">
   <tr>
-    <td><img alt="PC预览1" width="400" src="./public/images/preview/pc-01.png"></td>
-    <td><img alt="PC预览2" width="400" src="./public/images/preview/pc-02.png"></td>
+    <td><img alt="登录" width="400" src="./public/images/preview/login.png"></td>
+    <td><img alt="首页" width="400" src="./public/images/preview/dashboard.png"></td>
   </tr>
   <tr>
-    <td><img alt="PC预览3" width="400" src="./public/images/preview/pc-03.png"></td>
-    <td><img alt="PC预览4" width="400" src="./public/images/preview/pc-04.png"></td>
+    <td><img alt="用户" width="400" src="./public/images/preview/user.png"></td>
+    <td><img alt="角色" width="400" src="./public/images/preview/role.png"></td>
   </tr>
   <tr>
-    <td><img alt="PC预览5" width="400" src="./public/images/preview/pc-05.png"></td>
-    <td><img alt="PC预览6" width="400" src="./public/images/preview/pc-06.png"></td>
+    <td><img alt="菜单" width="400" src="./public/images/preview/menu.png"></td>
+    <td><img alt="代码生成" width="400" src="./public/images/preview/codegen.png"></td>
   </tr>
 </table>
 
