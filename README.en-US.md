@@ -62,9 +62,29 @@
   </tr>
   <tr>
     <td><img alt="Menu" width="400" src="./public/images/preview/menu.png"></td>
-    <td><img alt="Code Generation" width="400" src="./public/images/preview/codegen.png"></td>
+    <td><img alt="Menu AI Fill" width="400" src="./public/images/preview/menu-ai-fill.png"></td>
   </tr>
 </table>
+
+<details>
+<summary><strong>More screenshots (Code Generation / Dynamic Form / Data Screen / Workflow)</strong></summary>
+
+<table align="center">
+  <tr>
+    <td><img alt="Code Generation AI Config" width="400" src="./public/images/preview/codegen-ai-config.png"></td>
+    <td><img alt="Code Generation" width="400" src="./public/images/preview/codegen.png"></td>
+  </tr>
+  <tr>
+    <td><img alt="Dynamic Form" width="400" src="./public/images/preview/dynamic-form.png"></td>
+    <td><img alt="Data Screen" width="400" src="./public/images/preview/data-screen.png"></td>
+  </tr>
+  <tr>
+    <td><img alt="Workflow Design" width="400" src="./public/images/preview/workflow-design.png"></td>
+    <td><img alt="Workflow Start" width="400" src="./public/images/preview/workflow-start.png"></td>
+  </tr>
+</table>
+
+</details>
 
 **Mobile**
 

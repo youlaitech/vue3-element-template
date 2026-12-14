@@ -35,16 +35,20 @@
               />
             </template>
             <el-scrollbar max-height="350px">
-              <template v-for="col in columns" :key="col.columnKey ?? col.prop ?? col.type">
-                <el-checkbox
-                  v-if="col.prop"
-                  v-model="col.show"
-                  :disabled="col.hideable === false"
-                  :label="col.label"
-                />
-              </template>
-              <el-button link @click="restoreColumns">恢复默认列</el-button>
+              <div class="crud-table__column-list">
+                <template v-for="col in columns" :key="col.columnKey ?? col.prop ?? col.type">
+                  <el-checkbox
+                    v-if="col.prop"
+                    v-model="col.show"
+                    :disabled="col.hideable === false"
+                    :label="col.label"
+                  />
+                </template>
+              </div>
             </el-scrollbar>
+            <div class="crud-table__column-footer">
+              <el-button link @click="restoreColumns">恢复默认列</el-button>
+            </div>
           </el-popover>
           <slot
             v-else-if="btn.key !== 'columns' && isActionVisible(btn)"
@@ -1316,6 +1320,17 @@ defineExpose({
     @media (min-width: 768px) {
       column-gap: 0.75rem;
     }
+  }
+
+  &__column-list {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.5rem;
+    align-items: flex-start;
+  }
+
+  &__column-footer {
+    margin-top: 0.5rem;
   }
 
   &__alert {

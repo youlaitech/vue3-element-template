@@ -19,7 +19,7 @@
 
 [![在线预览](https://img.shields.io/badge/在线预览-2D8CF0?style=for-the-badge&logo=google-chrome&logoColor=white)](https://admin.youlai.tech/template/)
 [![文档](https://img.shields.io/badge/文档-8B5CF6?style=for-the-badge&logo=gitbook&logoColor=white)](https://www.youlai.tech/vue3-element-admin)
-[![官网](https://img.shields.io/badge/官网-FF9F1C?style=for-the-badge&logo=safari&logoColor=white)](https://www.youlai.tech/docs/web/)
+[![官网](https://img.shields.io/badge/官网-FF9F1C?style=for-the-badge&logo=safari&logoColor=white)](https://www.youlai.tech)
 
 </div>
 
@@ -50,9 +50,29 @@
   </tr>
   <tr>
     <td><img alt="菜单" width="400" src="./public/images/preview/menu.png"></td>
-    <td><img alt="代码生成" width="400" src="./public/images/preview/codegen.png"></td>
+    <td><img alt="菜单AI推断" width="400" src="./public/images/preview/menu-ai-fill.png"></td>
   </tr>
 </table>
+
+<details>
+<summary><strong>更多截图（代码生成 / 动态表单 / 数据大屏 / 工作流）</strong></summary>
+
+<table align="center">
+  <tr>
+    <td><img alt="代码生成AI推断配置" width="400" src="./public/images/preview/codegen-ai-config.png"></td>
+    <td><img alt="代码生成" width="400" src="./public/images/preview/codegen.png"></td>
+  </tr>
+  <tr>
+    <td><img alt="动态表单" width="400" src="./public/images/preview/dynamic-form.png"></td>
+    <td><img alt="数据大屏" width="400" src="./public/images/preview/data-screen.png"></td>
+  </tr>
+  <tr>
+    <td><img alt="工作流设计" width="400" src="./public/images/preview/workflow-design.png"></td>
+    <td><img alt="工作流发起" width="400" src="./public/images/preview/workflow-start.png"></td>
+  </tr>
+</table>
+
+</details>
 
 **移动端**
 
@@ -95,7 +115,7 @@ pnpm run dev
 
 启动后访问 [http://localhost:3000](http://localhost:3000)，使用 `youlai` / `123456` 登录。
 
-> 更多内容详见官方文档：[快速开始](https://www.youlai.tech/docs/web/) · [部署指南](https://www.youlai.tech/docs/web/deployment/deploy.html)
+> 更多内容详见官方文档：[快速开始](https://www.youlai.tech/docs/element/quick-start) · [部署指南](https://www.youlai.tech/docs/element/deploy)
 
 ## AI 编程
 
@@ -150,8 +170,8 @@ npx skills add https://github.com/youlaitech/youlai-skills --skill vue-admin
 | -------- | -------- |
 | 视频教程 | [https://www.bilibili.com/video/BV1eFUuYyEFj](https://www.bilibili.com/video/BV1eFUuYyEFj) |
 | 项目搭建 | [基于 Vue3 + Vite + TypeScript + Element-Plus 从0到1搭建后台管理系统](https://blog.csdn.net/u013737132/article/details/130191394) |
-| 官方文档 | [https://www.youlai.tech/docs/web/](https://www.youlai.tech/docs/web/) |
-| 部署指南 | [https://www.youlai.tech/docs/web/deployment/deploy.html](https://www.youlai.tech/docs/web/deployment/deploy.html) |
+| 官方文档 | [https://www.youlai.tech/docs/element/](https://www.youlai.tech/docs/element/) |
+| 部署指南 | [https://www.youlai.tech/docs/element/deploy](https://www.youlai.tech/docs/element/deploy) |
 | 常见问题 | [https://www.youlai.tech/docs/faq/](https://www.youlai.tech/docs/faq/) |
 | 代码规范 | [ESLint V9 + Prettier + Stylelint + EditorConfig 约束和统一前端代码规范](https://youlai.blog.csdn.net/article/details/145608723) |
 | 提交规范 | [Husky + Lint-staged + Commitlint + Commitizen + cz-git 配置 Git 提交规范](https://youlai.blog.csdn.net/article/details/145615236) |
@@ -165,7 +185,7 @@ npx skills add https://github.com/youlaitech/youlai-skills --skill vue-admin
 pnpm run build
 ```
 
-详细部署流程（Nginx 配置、反向代理、HTTPS 等）见 [部署指南](https://www.youlai.tech/docs/web/deployment/deploy.html)。
+详细部署流程（Nginx 配置、反向代理、HTTPS 等）见 [部署指南](https://www.youlai.tech/docs/element/deploy)。
 
 ## 数据接口
 
